@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elevator simulator</title>
+<link rel="stylesheet" href="./elevator-ui.css">
+</head>
+<body>
+<header>
+  <div><h1>Elevator simulator</h1><p>A dispatch controller drives the simulated motor and door controllers. Press hall buttons, car buttons, or break things in the technician panel.</p></div>
+  <label>Simulation speed <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+</header>
+<main class="grid">
+  <section class="card"><h2>Hoistway</h2><div class="hoist" id="hoist"><div class="car" id="car">CAR</div></div></section>
+
+  <section class="card">
+    <h2>Inside the car</h2>
+    <div class="display"><span id="dFloor">L</span><span class="arrow" id="dArrow"></span></div>
+    <div id="status">Ready</div>
+    <div class="doorview" id="doorview">
+      <div class="landing" id="landing"></div>
+      <div id="obstacle">🧳</div>
+      <div class="panel l"></div><div class="panel r"></div>
+    </div>
+    <div class="keys" id="keys"></div>
+    <div class="doorkeys">
+      <button class="btn" id="bOpen" title="Door open">◀ ▶</button>
+      <button class="btn" id="bClose" title="Door close">▶ ◀</button>
+      <button class="btn" id="bHold" title="Hold doors open">Hold</button>
+      <button class="btn" id="bAlarm" title="Alarm bell">🔔</button>
+    </div>
+    <div class="stopwrap"><button class="btn stop" id="bStop">STOP</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Technician panel</h2>
+    <div class="sec"><div class="btns">
+      <button class="btn" id="mNormal">Normal</button><button class="btn" id="mMaint">Inspection mode</button>
+    </div></div>
+    <div class="sec"><div class="btns">
+      <select id="faultSel"></select><button class="btn" id="bFault">Inject fault</button>
+      <button class="btn" id="bResolve">Resolve cause</button><button class="btn" id="bClear">Clear fault</button>
+      <button class="btn" id="bChain">Trip safety chain</button><button class="btn" id="bReset">Reset E-stop</button>
+    </div></div>
+    <div class="sec">
+      <label class="chk"><input type="checkbox" id="cObs"> Put a bag in the doorway</label>
+      <button class="btn" id="bDoorFault">Door motor fault: off</button>
+    </div>
+    <div class="sec"><h2>Telemetry</h2><table id="tel"></table></div>
+    <div class="sec"><h2>Event log</h2><ul id="log"></ul></div>
+  </section>
+</main>
+
+<script type="module" src="./elevator-ui.js"></script>
+</body>
+</html>
