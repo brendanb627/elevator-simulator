@@ -53,6 +53,9 @@ class Ticker {
     if (this._handle) clearInterval(this._handle);
     this._handle = null;
   }
+  setTimeScale(scale) {
+    this._timeScale = scale;
+  }
 }
 
 // ===========================================================================
@@ -112,6 +115,11 @@ export class SimulatedElevatorMotorController {
     this._stopWaiters = [];
     this._listeners = new Map(CONTROLLER_EVENTS.map((e) => [e, new Set()]));
     this._ticker = new Ticker((dt) => this.step(dt), options);
+  }
+
+  /** Change simulated seconds per real second while running. */
+  setTimeScale(scale) {
+    this._ticker.setTimeScale(scale);
   }
 
   // ---- State ---------------------------------------------------------------
@@ -466,6 +474,11 @@ export class SimulatedElevatorDoorController {
     this._waiters = { open: [], close: [] };
     this._listeners = new Set();
     this._ticker = new Ticker((dt) => this.step(dt), options);
+  }
+
+  /** Change simulated seconds per real second while running. */
+  setTimeScale(scale) {
+    this._ticker.setTimeScale(scale);
   }
 
   // ---- State queries -------------------------------------------------------
